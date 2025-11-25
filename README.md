@@ -1,154 +1,163 @@
-🎯 Vision Master — Scene Classification using ResNet-18
-Built by Abhijeet (2025) | Powered by PyTorch, CUDA, and your RTX 3060 ⚡
-<br> <p align="center"> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"> <img src="https://img.shields.io/badge/CUDA-12.1-green?style=for-the-badge&logo=nvidia"> <img src="https://img.shields.io/badge/Deep%20Learning-Vision%20Model-blue?style=for-the-badge"> <img src="https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=for-the-badge"> </p>
-🧠 Overview
+# 🎯 Vision Master — Scene Classification with ResNet-18  
+### Built by **Abhijeet (2025)** | Powered by PyTorch + GPU Acceleration ⚡
 
-Vision Master is a high-performance scene classification model trained using Transfer Learning on ResNet-18, fine-tuned on the Intel Image Dataset.
+Vision Master is a high-performance image classification system trained on the **Intel Image Classification dataset**.  
+It can accurately recognize **6 real-world scene types**:
 
-The model predicts 6 scene categories with over 94% accuracy:
+🏙️ buildings  
+🌲 forest  
+❄️ glacier  
+⛰️ mountain  
+🌊 sea  
+🛣️ street  
 
-🏙️ Buildings
-🌲 Forest
-❄️ Glacier
-⛰️ Mountain
-🌊 Sea
-🛣️ Street
+This project includes **training pipeline, evaluation tools, prediction script, and full visualizations** — all optimized to run on your RTX 3060.
 
-Includes:
-✔ Training pipeline
-✔ Evaluation scripts
-✔ Visualization graphs
-✔ Model weights
-✔ Custom prediction tool
+---
 
-Perfect for ML portfolios, real-time classification demos, and CV feature extraction projects.
+## 🚀 Features
+- ✔️ Transfer Learning using **ResNet-18**
+- ✔️ GPU-accelerated training (CUDA 12.1)
+- ✔️ Clean training logs & visualizations
+- ✔️ Confusion matrix + per-class accuracy
+- ✔️ Ready-to-use prediction script
+- ✔️ Portfolio-quality project layout
+- ✔️ Easy to extend for your own dataset
 
-📦 Dataset
+---
 
-This project uses the Intel Image Classification Dataset containing 25k+ labeled images across six scene categories.
+## 🧠 Model Architecture  
+Using **ResNet-18**, pretrained on ImageNet and fine-tuned on 6-class scene classification.
 
-📌 Dataset Source (Kaggle):
-👉 https://www.kaggle.com/puneet6060/intel-image-classification
+- Optimizer: Adam  
+- Loss: CrossEntropy  
+- LR Scheduler: StepLR  
+- Epochs: 20  
+- Mixed GPU/CPU compatibility  
 
-Credits to Puneet6060 (dataset creator).
+---
 
-🚀 Features
+## 📦 Project Structure
 
-⚡ GPU-accelerated training (CUDA 12.1)
-
-🧠 ResNet-18 Transfer Learning
-
-📊 Automatic training visualizations
-
-🧪 Evaluation & confusion matrix tools
-
-📁 Clean project structure
-
-🔍 Custom image prediction
-
-🎯 94%+ accuracy on validation set
-
-🏗️ Model Architecture
-
-Backbone: ResNet-18 (ImageNet pretrained)
-
-Loss: CrossEntropy
-
-Optimizer: Adam
-
-LR Scheduler: StepLR
-
-Epochs: 20
-
-Batch Size: 32
-
-Device: CUDA / CPU fallback
-
-📁 Project Structure
+```
 vision-master/
-│── train.py               # Train model
-│── eval_model.py          # Evaluate model on test set
-│── predict_image.py        # Predict a custom image
-│── analyze_model.py        # Confusion matrix & per-class accuracy
-│── visualize_training.py   # Loss/accuracy graphs
-│── data/                   # Dataset (ignored in .gitignore)
-│── models/                 # Saved weights + plots
-│── custom/                 # Your test images
-│── requirements.txt        # Dependencies
-│── README.md               # Project documentation
+│── train.py               # Train the model
+│── evaluate_model.py      # Evaluate accuracy & metrics
+│── predict_image.py       # Predict a single custom image
+│── visualize_training.py  # Plot loss/accuracy curves
+│── analyze_model.py       # Confusion matrix + class accuracy
+│── data/                  # Training & test dataset
+│── models/                # Saved weights & graphs
+│── custom/                # Your test images
+│── requirements.txt       # Pip dependencies
+│── README.md              # This file
+```
 
-📊 Training Visualizations
-📉 Loss Curve
+---
 
-📈 Accuracy Curve
+## 📊 Training Visualizations  
 
-🧩 Confusion Matrix
+### **📉 Loss Curve**  
+![Loss Curve](models/loss_curve.png)
 
-🎯 Per-Class Accuracy
+### **📈 Accuracy Curve**  
+![Accuracy Curve](models/accuracy_curve.png)
 
-🏆 Model Performance (Final)
-Metric	Value
-Best Validation Accuracy	⭐ 94.40%
-Epochs	20
-Model	ResNet-18
-GPU	RTX 3060
-Per-Class Accuracy
+### **🧩 Confusion Matrix**  
+![Confusion Matrix](models/confusion_matrix.png)
 
-🏙 Buildings — 95.65%
+### **🎯 Per-Class Accuracy**  
+![Per Class Accuracy](models/per_class_accuracy.png)
 
-🌲 Forest — 99.58%
+---
 
-❄ Glacier — 90.24%
+## 🏆 Final Model Performance
 
-⛰ Mountain — 90.29%
+| Metric | Score |
+|-------|-------|
+| **Overall Accuracy** | **94.40%** |
+| **Best Accuracy Achieved** | 94.40% |
+| **Epochs** | 20 |
+| **GPU Used** | NVIDIA RTX 3060 |
+| **Batch Size** | 32 |
 
-🌊 Sea — 98.24%
+### 📌 Per-Class Performance  
+- 🏙️ Buildings — **95.65%**  
+- 🌲 Forest — **99.58%**  
+- ❄️ Glacier — **90.24%**  
+- ⛰️ Mountain — **90.29%**  
+- 🌊 Sea — **98.24%**  
+- 🛣️ Street — **93.41%**
 
-🛣 Street — 93.41%
+---
 
-⚙️ Installation
-1️⃣ Clone
+## ⚙️ Installation
+
+### 1️⃣ Clone the repository  
+```bash
 git clone https://github.com/abhiijeetdev/vision-master.git
 cd vision-master
+```
 
-2️⃣ Setup Virtual Environment
+### 2️⃣ Create a virtual environment  
+```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
-3️⃣ Install Dependencies
+### 3️⃣ Install dependencies  
+```bash
 pip install -r requirements.txt
+```
 
-🏋️ Train the Model
+---
+
+## 🏋️ Train the Model
+```bash
 python train.py
+```
 
+Trained weights will appear in:
+```
+models/resnet18_intel_best.pth
+models/resnet18_intel_last.pth
+```
 
-Outputs saved to models/.
+---
 
-🧪 Evaluate
+## 📊 Evaluate the Model
+```bash
 python eval_model.py
+```
 
-🖼 Predict a Custom Image
+---
 
-Place your image inside custom/:
+## 🖼️ Predict a Custom Image
+Place your image inside:
+```
+custom/your_image.jpg
+```
 
+Then run:
+```bash
 python predict_image.py custom/your_image.jpg
+```
 
-👨‍💻 Author
+---
 
-Created by: Abhijeet (2025)
-Focused on AI/ML, Computer Vision, and high-performance GPU models.
-Working on Linux + CUDA + Deep Learning engineering.
+## 👑 Author  
+**Created by Abhijeet (2025)**  
+Focused on AI/ML, High-Performance Vision Systems & Deep Learning Engineering.  
+Built entirely on Linux + RTX 3060.
 
-⭐ Acknowledgements
+---
 
-Intel Image Classification Dataset
+## ⭐ Acknowledgements
+- Intel Image Scene Dataset  
+- PyTorch Team  
+- TorchVision Models  
+- RTX 3060 (for going Ultra Instinct ⚡🔥)  
 
-PyTorch & TorchVision teams
+---
 
-Community open-source contributors
-
-NVIDIA RTX 3060 (for going Ultra Instinct ⚡🔥)
-
-💫 Support
-
-If this project helped you, consider giving it a ⭐ on GitHub — it boosts your portfolio.
+### If you like this project, ⭐ star it on GitHub — it boosts your profile!
