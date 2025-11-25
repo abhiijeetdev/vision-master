@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Virtual env
+venv/
+.env/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data and cache
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# PyTorch / torch hub cache
+~/.cache/torch/
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Jupyter
+*.ipynb_checkpoints/
